@@ -1,1 +1,62 @@
+After checking documents, I made groups;
+There are 10 suppliers working with Ghatpath Coach Lines.
+- Level A High risk: Sandesh SMS, Payrekha, CamVaani, TyreSathi and CloudKuteer. They handle large amounts of data, have full access, or provide services the company cannot operate without for a day.
+- Level B Medium risk: RosterMitra, Ghar Helpdesk, MailPatrika and AuditKosh. They handle personal information or have access to company systems.
+- Level C Low risk: PrintWala. It provides printing services without passenger data or system access.
 
+Check the suppliers' answers
+The suppliers answered eight security questions.
+
+The evidence showed that some YES answers were incorrect:
+- Sandesh SMS: Claimed it deletes data within 30 days, but its contract allows 24 months.
+- RosterMitra: Claimed encryption, but leave information is stored in plain text.
+- Ghar Helpdesk: Claimed secure individual access, but employees share one login.
+- CamVaani: Claimed access was restricted to named people, but an installer account was used from four cities.
+- CloudKuteer: Claimed backup restoration was tested, but its engineer confirmed that no restore test had ever happened.
+Other YES answers lacked supporting evidence and were classified as claimed rather than confirmed.
+
+The risks were calculated using their annual probability and estimated financial losses, with the required lognormal simulation.
+
+The three largest average annual losses were:
+Risk	Average annual loss
+R3 Booking system outage and failed backup	Rs 5,41,658
+R1 Passenger message-record loss	Rs 2,27,180
+R5 Recorder access to depot network	Rs 2,17,109
+R3 is the biggest financial risk.
+5. Choose security measures
+The available budget is Rs 12,00,000.
+
+The selected measures are:
+Measure	Cost
+CloudKuteer backup restoration tests	Rs 3,50,000
+Separate recorder network	Rs 4,20,000
+Safe file sharing	Rs 90,000
+Shorter message-record storage	Rs 60,000
+Second-step authentication	Rs 2,40,000
+Total	Rs 11,60,000
+Rs 40,000 remains unused.
+
+The other measures were excluded because they were over budget or offered less additional risk reduction compared with the selected combination.
+
+Emergency response plan
+First hour
+1. The manager declares an incident and assigns responsibilities.
+2. The security lead preserves relevant evidence and contacts Sandesh SMS.
+3. Management and legal/privacy personnel are informed.
+4. Customer care prepares a passenger-support script.
+5. The press spokesperson prepares an approved media response.
+First day
+1. Establish which passenger information was exposed.
+2. Identify the number of affected passengers.
+3. Obtain an incident report from Sandesh SMS.
+4. Determine whether passenger notification is legally required.
+5. Contact affected passengers if necessary.
+6. Provide management with an incident report and next steps.
+Who contacts whom?
+- Manager contacts senior management and legal/privacy personnel.
+- Security lead contacts Sandesh SMS and internal IT.
+- Customer care contacts passenger-support staff.
+- Press spokesperson handles newspaper enquiries.
+What should passengers be told?
+
+Passengers should receive clear information about what happened, what information may have been exposed, what the company is doing and where they can get assistance.
