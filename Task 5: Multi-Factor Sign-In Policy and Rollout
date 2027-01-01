@@ -1,0 +1,179 @@
+Firstly, I need to understand Sign_in_policy.md to check the new policy.
+Then, I am going to open sign_ins.csv file to check people signed in from another country without a trip in travel.csv
+I am going to make list, Hereis the list;
+
+GCL007, GCL015, GCL017, GCL033, 
+GCL036, GCL037, GCL041, GCL048, GCL049,
+GCL054, GCL055, GCL067, GCL075, GCL078,
+GCL080, GCL086, GCL087, GCL097,
+GCL103, GCL109, GCL112, GCL125, GCL129, 
+GCL130, GCL132, GCL135, GCL140,
+GCL162, GCL163, GCL164, GCL167, GCL168,
+GCL173, GCL174, GCL179, GCL180,
+GCL181, GCL183, GCL184, GCL190.
+
+About 24 November, Security incident
+The sign-in logs show a coordinated automated password-guessing attack during the early morning.
+
+Accounts targeted
+- 40 accounts received 16 failed attempts each.
+- GCL140 received 336 failed attempts.
+- GCL183 received 16 failed attempts and one successful attempt.
+
+- Time: Approximately 01:30–03:52.
+- Target: Multiple employee accounts.
+- Method: Repeated password-only attempts against Mail.
+- Device: Unknown and unmanaged.
+- Source addresses: Multiple 192.0.2.x addresses.
+
+Did one attempt work?
+Yes — GCL183
+At 03:15:04, GCL183 had a successful Mail sign-in from:
+- Address: 192.0.2.107
+- Country: Other
+- Device: Unknown
+- Method: Password only
+- Result: Success
+Conclusion
+This is particularly serious because an attacker appears to have successfully accessed GCL183 after repeated password attempts.
+
+Priority investigation:
+1. GCL183 — investigate the successful login immediately.
+2. GCL140 — investigate the 336 failed attempts.
+3. Investigate the other 40 targeted accounts.
+4. Check whether the successful GCL183 session accessed any sensitive information.
+
+After that 
+According to people.csv, there are 34 people without a smartphone and 39 people who share a computer.
+
+1. No smartphone (34 accounts)
+GCL031, GCL047, GCL065, GCL066, GCL067, GCL070, GCL075, GCL076, GCL080,
+GCL084, GCL088, GCL090, GCL091, GCL095, GCL098, GCL099, GCL103, GCL107, 
+GCL111, GCL112, GCL124, GCL132, GCL133, GCL134, GCL139, GCL141, GCL153, 
+GCL158, GCL160, GCL178, GCL180, GCL182, GCL186, GCL200.
+
+2. Shared computer (39 accounts)
+GCL065, GCL068, GCL072, GCL075, GCL076, GCL078, GCL080, GCL083, GCL087, 
+GCL088, GCL092, GCL094, GCL095, GCL096, GCL097, GCL098, GCL100, GCL102, 
+GCL104, GCL105, GCL107, GCL110, GCL114, GCL115, GCL118, GCL119, GCL121, 
+GCL123, GCL124, GCL126, GCL128, GCL129, GCL131, GCL133, GCL135, GCL136, 
+GCL139, GCL140, GCL141.
+
+3. Important overlap
+Both conditions
+These 14 accounts have no smartphone and share a computer:
+
+GCL065, GCL075, GCL076, GCL080, GCL088, GCL095, GCL098, GCL107, GCL124, GCL133, GCL139, GCL141.
+
+Security implication: These accounts may have difficulty using smartphone-based SMS verification and 
+may need alternative second-step methods, such as a hardware security key or another supported authentication method.
+
+Based on your table and the 200 accounts, here is how the second-step options compare.
+Second-step options
+Option	Security	Main limitation
+Passkey on own phone	Strong	Requires smartphone
+Security key	Strong	Costs ₹1,900
+Code app	Medium	Requires smartphone; can be tricked
+SMS code	Medium	Costs ₹18 per person; can be tricked
+Printed one-time codes	Medium	Can be stolen or tricked out of a person
+
+My recommendation
+1. Passkey on own phone: Best low-cost option for people with smartphones.
+2. Security key: Best alternative for people without smartphones, particularly those using shared computers.
+3. Code app: Affordable alternative, but less resistant to phishing.
+4. SMS: Use only when stronger options aren't practical.
+5. Printed codes: Keep as a backup, not the primary method.
+
+Important consideration
+
+For the 34 people without smartphones:
+- Passkey on own phone: Not suitable.
+- Code app: Not suitable.
+- Security key: Suitable.
+- SMS: Suitable if they have another phone.
+- Printed codes: Suitable.
+For the 39 people sharing computers, all five options are listed.
+
+The rules in five sentences
+1. Always allow emergency-admin and raise an alert; service accounts are allowed only from their own registered address using a modern protocol, unless a written old-protocol exception is still valid.
+2. Block old Mail protocol sign-ins unless a written exception has not expired.
+3. Block sign-ins from outside India unless the travel list contains the correct account, date and country.
+4. Block an unmanaged device if the account had 10 or more failed attempts in the previous 10 minutes, not counting the current attempt.
+5. For high-risk apps (Finance System, Admin Portal and VPN), allow password+app or passkey on managed devices, ask for a second step on other devices, and block weaker methods; for normal apps, allow passkey/password+app, allow SMS on managed devices, ask for SMS on unmanaged devices, and ask when only a password is used.
+Test of 20 real sign-ins
+I selected 20 records from the sign-in data, including normal workers, suspicious attempts, high-risk apps and service accounts.
+#	Account	Situation	Decision
+1	emergency-admin	Emergency account	Allow + alert
+2	svc-backup	Correct address, modern protocol	Allow
+3	svc-sms	Correct address, modern protocol	Allow
+4	svc-scanner	Old protocol	Check exception
+5	GCL088	Old Mail protocol	Check exception
+6	GCL001	Password only, normal app	Ask
+7	GCL002	Password only, managed device	Ask
+8	GCL003	SMS, managed device	Allow
+9	GCL005	SMS, unmanaged device	Ask
+10	GCL016	Password+app, normal app	Allow
+11	GCL038	Password+app, normal app	Allow
+12	GCL145	Passkey, managed VPN	Allow
+13	GCL147	Password+app, Finance System	Allow
+14	GCL151	SMS, VPN	Block
+15	GCL162	Password only, VPN	Block
+16	GCL165	Password only, VPN	Block
+17	GCL166	Singapore sign-in	Block*
+18	GCL183	Foreign sign-in, unknown device	Block*
+19	GCL140	19 previous failures in 10 minutes	Block
+20	GCL020	Password+app, normal Mail	Allow
+*GCL166 and GCL183 should be blocked unless their exact travel details are approved. The travel.csv file was not supplied, so their travel status cannot be verified. The two old-protocol exceptions also need checking against the written exception register.
+Was a normal worker blocked by mistake?
+No clear accidental block was found in this sample.
+- GCL140 was blocked because of repeated suspicious attempts.
+- GCL151, GCL162 and GCL165 were blocked because VPN is a high-risk app and their authentication was too weak.
+- GCL166 and GCL183 need travel verification.
+- GCL088 needs verification of the old-protocol exception.
+The rules appear reasonable, but the travel and exception records must be checked before full deployment.
+
+8. Four-week rollout plan
+The people.csv file contains 204 people and four special accounts (three service accounts and one emergency account).
+
+I recommend starting with IT, then moving to office staff, counter staff and finally depot staff.
+Rollout schedule
+
+Week 1 IT pilot
+Pilot
+
+12 accounts
+- 8 IT employees
+- 3 service accounts
+- 1 emergency-admin account
+- Test security keys, passkeys and emergency access.
+
+Week 2 Office and Finance
+54 people
+- Head office: 40
+- Finance: 14
+- Test high-risk applications.
+- Make sure Finance and VPN access work correctly.
+
+Week 3 Counter staff
+64 people
+- Call centre staff.
+- Provide simple training.
+- Check that normal work is not interrupted.
+
+Week 4 Bus drivers and depot staff
+78 people
+- Depots.
+- Give special attention to shared computers.
+- Help workers who do not own smartphones.
+- Check sign-ins before completing deployment.
+
+
+The file identifies departments rather than individual job titles, so Call centre and Depots are used as the rollout groups for counter staff and bus drivers respectively.
+Equipment preparation
+The people.csv file shows:
+Requirement	People
+No smartphone	34
+Shared computer	39
+Both conditions	12
+For the 34 people without smartphones, security keys are a strong alternative.
+
